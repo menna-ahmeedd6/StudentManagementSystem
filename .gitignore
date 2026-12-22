@@ -1,0 +1,22 @@
+# Build output
+target/
+*.class
+
+# NetBeans
+nbproject/private/
+build/
+dist/
+nb-configuration.xml
+
+# IntelliJ / VS Code / Eclipse
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,67 @@
+
+=== 1) SINGLETON: only one instance of each system ===
+   Registration same instance? true
+   GradeProcessing same instance? true
+
+=== 2) FACTORY: creating courses and students ===
+   Course created: CS101 - Programming Fundamentals [Core, 3 credits]
+   Course created: CS210 - Data Structures [Core, 3 credits]
+   Course created: CS305 - Mobile Development [Elective, 3 credits]
+   Course created: CS111 - Programming Lab [Lab, 1 credits]
+   Course created: CS320 - Machine Learning [Elective, 3 credits]
+   Student created: Sara Ahmed (S001) - Undergraduate student, major: Computer Science (max 18 credits)
+   Student created: Omar Hassan (S002) - Graduate student, major: Software Engineering (max 12 credits)
+   Student created: Nour Ali (S003) - Part-time student, major: Information Systems (max 9 credits)
+
+=== 3) Course registration (Singleton in action) ===
+   [Registration] OK: Sara Ahmed enrolled in CS101 - Programming Fundamentals [Core, 3 credits]
+   [Registration] OK: Sara Ahmed enrolled in CS111 - Programming Lab [Lab, 1 credits]
+   [Registration] OK: Sara Ahmed enrolled in CS305 - Mobile Development [Elective, 3 credits]
+   [Registration] OK: Omar Hassan enrolled in CS210 - Data Structures [Core, 3 credits]
+   [Registration] OK: Omar Hassan enrolled in CS320 - Machine Learning [Elective, 3 credits]
+   [Registration] OK: Nour Ali enrolled in CS101 - Programming Fundamentals [Core, 3 credits]
+   [Registration] OK: Nour Ali enrolled in CS210 - Data Structures [Core, 3 credits]
+   [Registration] OK: Nour Ali enrolled in CS305 - Mobile Development [Elective, 3 credits]
+   [Registration] DENIED: Nour Ali would exceed the 9-credit limit (Part-time) with CS320
+   [Registration] DENIED: Sara Ahmed is already enrolled in CS101
+
+=== 4) OBSERVER: register observers on the grade system ===
+   Students, advisor and audit log are now observers.
+
+=== 5) DECORATOR: flexible grade calculation ===
+   [Grades] Sara Ahmed / CS101: raw 84.0 -> final 92.0 (A)  via Raw score + Curve(5.0) + AttendanceBonus(95.0%)
+   [Notification -> Sara Ahmed] Your grade in CS101 is A (92.0)
+   [Grades] Sara Ahmed / CS111: raw 78.0 -> final 78.0 (C)  via Raw score
+   [Notification -> Sara Ahmed] Your grade in CS111 is C (78.0)
+   [Grades] Omar Hassan / CS210: raw 66.0 -> final 60.0 (D)  via Raw score - LatePenalty(3 days)
+   [Notification -> Omar Hassan] Your grade in CS210 is D (60.0)
+   [Grades] Nour Ali / CS101: raw 52.0 -> final 46.0 (F)  via Raw score - LatePenalty(3 days)
+   [Notification -> Nour Ali] Your grade in CS101 is F (46.0)
+   [Advisor Dr. Mona] WARNING: Nour Ali failed CS101 - academic warning needed.
+
+=== 6) PROXY: access control on student records ===
+   [Proxy log] STUDENT Sara Ahmed -> viewTranscript(S001)
+Transcript of Sara Ahmed (S001) - Undergraduate student, major: Computer Science
+     CS101    Programming Fundamentals     A (92.0)
+     CS111    Programming Lab              C (78.0)
+     GPA: 3.50   Fees due: 1550
+   [Proxy log] STUDENT Sara Ahmed -> viewTranscript(S002)
+   ACCESS DENIED: Students can only view their own transcript.
+   [Proxy log] STUDENT Sara Ahmed -> submitGrade(S001, CS305, 100.0)
+   ACCESS DENIED: Students are not allowed to submit grades.
+   [Proxy log] INSTRUCTOR Dr. Mona -> submitGrade(S001, CS305, 88.0)
+   [Grades] Sara Ahmed / CS305: raw 88.0 -> final 88.0 (B)  via Raw score
+   [Notification -> Sara Ahmed] Your grade in CS305 is B (88.0)
+   [Proxy log] INSTRUCTOR Dr. Mona -> viewTranscript(S001)
+Transcript of Sara Ahmed (S001) - Undergraduate student, major: Computer Science
+     CS101    Programming Fundamentals     A (92.0)
+     CS111    Programming Lab              C (78.0)
+     CS305    Mobile Development           B (88.0)
+     GPA: 3.29   Fees due: 1550
+
+=== 7) Audit log (collected by an observer) ===
+   S001 | CS101 | A
+   S001 | CS111 | C
+   S002 | CS210 | D
+   S003 | CS101 | F
+   S001 | CS305 | B
